@@ -1,7 +1,7 @@
 """Tests unitaires pour le module de calculs."""
 
 import pytest
-from calculs.core import additionner, soustraire, multiplier
+from calculs.core import additionner, soustraire, multiplier, diviser
 
 
 class TestAdditionner:
@@ -24,6 +24,13 @@ class TestMultiplier:
     def test_type_incorrect(self):
         with pytest.raises(TypeError):
             multiplier("5", 2)
+           
+class TestDiviser:
+    def test_entier(self):
+        assert diviser(8, 2) == 4   
+    def test_division_zero(self):
+        with pytest.raises(ZeroDivisionError):
+            diviser(8, 0)        
 
 
 if __name__ == "__main__":
